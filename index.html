@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1e1e1e">
+    <title>GMC Defence | Welcome Pack — Castello di Reschio</title>
+
+    <!-- Icone App / Favicon -->
+    <link rel="icon" type="image/png" href="https://gmc-defence-services.github.io/welcome-gmc/gmc_crest_light.png">
+    <link rel="apple-touch-icon" href="https://gmc-defence-services.github.io/welcome-gmc/gmc_crest_light.png">
+
+    <!-- Open Graph / Anteprima WhatsApp & Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="GMC Defence Services S.r.l.">
+    <meta property="og:title" content="GMC Defence | Castello di Reschio — Welcome Pack">
+    <meta property="og:description" content="Vademecum operativo per il dispositivo di sicurezza presso Castello di Reschio e Reschio Estate.">
+    <meta property="og:image" content="https://gmc-defence-services.github.io/welcome-gmc/gmc_crest_light.png">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary">
+    
+    <!-- Google Fonts: Inter & Archivo/Michroma come fallback istituzionali per Aktiv Grotesk & Eurostile -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Palette Ufficiale BrandBook GMC Defence 2026 */
+            --gmc-red: #ee001f;
+            --gmc-red-dark: #c40019;
+            --gmc-anthracite: #1e1e1e;
+            --gmc-anthracite-light: #2c2c2c;
+            --gmc-offwhite: #f9f9f9;
+            --gmc-white: #ffffff;
+            --gmc-border: #e2e2e2;
+            --gmc-text-muted: #5a5a5a;
+            --gmc-alert-bg: #fff5f6;
+            --gmc-success: #1b7a3d;
+            
+            /* Tipografia */
+            --font-logo: 'Michroma', sans-serif;
+            --font-header: 'Archivo', sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            --radius: 6px;
+            --nav-height: 68px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--gmc-offwhite);
+            color: var(--gmc-anthracite);
+            line-height: 1.55;
+            padding-bottom: calc(var(--nav-height) + 24px);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* HEADER ISTITUZIONALE */
+        header {
+            background-color: var(--gmc-anthracite);
+            color: var(--gmc-white);
+            padding: 16px 20px 14px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--gmc-red);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+        }
+
+        .brand-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo-link {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            max-width: 210px;
+        }
+
+        .header-logo {
+            display: block;
+            height: 34px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .iso-badge {
+            font-family: var(--font-header);
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 4px 8px;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 3px;
+            color: #e0e0e0;
+            flex-shrink: 0;
+        }
+
+        .header-claim {
+            font-family: var(--font-header);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--gmc-red);
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        /* CONTAINER PRINCIPALE */
+        main {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 18px 16px;
+        }
+
+        .tab-section {
+            display: none;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .tab-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* TIPOGRAFIA E SEZIONI */
+        .section-title {
+            font-family: var(--font-header);
+            font-size: 1.22rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gmc-anthracite);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 20px;
+            background-color: var(--gmc-red);
+        }
+
+        .section-subtitle {
+            font-size: 0.85rem;
+            color: var(--gmc-text-muted);
+            margin-bottom: 16px;
+        }
+
+        /* SITE BADGE */
+        .site-tag {
+            display: inline-block;
+            background-color: var(--gmc-red);
+            color: var(--gmc-white);
+            font-family: var(--font-header);
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin-bottom: 10px;
+        }
+
+        /* CARD STANDARD */
+        .card {
+            background-color: var(--gmc-white);
+            border: 1px solid var(--gmc-border);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+
+        .card-dark {
+            background-color: var(--gmc-anthracite);
+            color: var(--gmc-white);
+            border: none;
+            border-left: 4px solid var(--gmc-red);
+        }
+
+        .card-highlight {
+            border-left: 4px solid var(--gmc-red);
+        }
+
+        .card-alert {
+            background-color: var(--gmc-alert-bg);
+            border: 1px solid rgba(238, 0, 31, 0.28);
+            border-left: 4px solid var(--gmc-red);
+        }
+
+        .card h3 {
+            font-family: var(--font-header);
+            font-size: 0.96rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 8px;
+            color: inherit;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .quote-signature {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            font-size: 0.82rem;
+            color: #cccccc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quote-signature strong {
+            color: var(--gmc-white);
+            font-family: var(--font-header);
+            letter-spacing: 0.5px;
+        }
+
+        /* KPI / METRICHE TEMPORALI E VELOCITA' */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .kpi-box {
+            background-color: var(--gmc-anthracite);
+            color: var(--gmc-white);
+            border-radius: var(--radius);
+            padding: 12px 14px;
+            border-bottom: 3px solid var(--gmc-red);
+        }
+
+        .kpi-box.kpi-red {
+            background-color: var(--gmc-red);
+            border-bottom: 3px solid var(--gmc-anthracite);
+        }
+
+        .kpi-box.kpi-red .kpi-value {
+            color: var(--gmc-white);
+        }
+
+        .kpi-box.kpi-red .kpi-label {
+            color: #fff5f6;
+        }
+
+        .kpi-value {
+            font-family: var(--font-header);
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: var(--gmc-red);
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .kpi-label {
+            font-size: 0.78rem;
+            color: #e0e0e0;
+            line-height: 1.3;
+        }
+
+        /* LISTE OPERATIVE */
+        .op-list {
+            list-style: none;
+        }
+
+        .op-list li {
+            position: relative;
+            padding-left: 18px;
+            font-size: 0.89rem;
+            margin-bottom: 9px;
+        }
+
+        .op-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .op-list li::before {
+            content: "▪";
+            position: absolute;
+            left: 0;
+            color: var(--gmc-red);
+            font-weight: bold;
+        }
+
+        .op-list-dark {
+            list-style: none;
+            margin: 10px 0;
+        }
+
+        .op-list-dark li {
+            position: relative;
+            padding-left: 16px;
+            font-size: 0.88rem;
+            margin-bottom: 8px;
+            color: #e6e6e6;
+        }
+
+        .op-list-dark li::before {
+            content: "▪";
+            position: absolute;
+            left: 0;
+            color: var(--gmc-red);
+            font-weight: bold;
+        }
+
+        /* GRIGLIA PILASTRI / UNITA' */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .pillar-box {
+            background: var(--gmc-white);
+            border: 1px solid var(--gmc-border);
+            border-top: 3px solid var(--gmc-anthracite);
+            border-radius: var(--radius);
+            padding: 12px;
+        }
+
+        .pillar-box.accent {
+            border-top-color: var(--gmc-red);
+        }
+
+        .pillar-box h4 {
+            font-family: var(--font-header);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            color: var(--gmc-anthracite);
+        }
+
+        .pillar-box p {
+            font-size: 0.78rem;
+            color: var(--gmc-text-muted);
+            line-height: 1.4;
+        }
+
+        /* ACCORDION */
+        .accordion-item {
+            background-color: var(--gmc-white);
+            border: 1px solid var(--gmc-border);
+            border-radius: var(--radius);
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 14px 16px;
+            text-align: left;
+            font-family: var(--font-header);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--gmc-anthracite);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            gap: 10px;
+        }
+
+        .accordion-header .art-tag {
+            color: var(--gmc-red);
+            margin-right: 4px;
+        }
+
+        .accordion-icon {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gmc-red);
+            transition: transform 0.2s ease;
+        }
+
+        .accordion-item.open .accordion-icon {
+            transform: rotate(45deg);
+        }
+
+        .accordion-body {
+            display: none;
+            padding: 0 16px 15px;
+            border-top: 1px solid var(--gmc-border);
+            padding-top: 12px;
+        }
+
+        .accordion-item.open .accordion-body {
+            display: block;
+        }
+
+        /* SEGMENTED CONTROLS */
+        .segment-control {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            background-color: #e9e9e9;
+            padding: 4px;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            gap: 4px;
+        }
+
+        .segment-btn {
+            border: none;
+            background: transparent;
+            padding: 9px 4px;
+            font-family: var(--font-header);
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--gmc-text-muted);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .segment-btn.active {
+            background-color: var(--gmc-anthracite);
+            color: var(--gmc-white);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+
+        .sub-panel {
+            display: none;
+        }
+
+        .sub-panel.active {
+            display: block;
+        }
+
+        .spec-row {
+            display: flex;
+            flex-direction: column;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gmc-border);
+        }
+
+        .spec-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .spec-label {
+            font-family: var(--font-header);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--gmc-red);
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .spec-value {
+            font-size: 0.9rem;
+            color: var(--gmc-anthracite);
+        }
+
+        /* CHECKLIST INTERATTIVA */
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--gmc-border);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--gmc-red);
+            flex-shrink: 0;
+        }
+
+        /* BOTTONI AZIONE */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px 16px;
+            font-family: var(--font-header);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            text-decoration: none;
+            border-radius: var(--radius);
+            border: none;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--gmc-red);
+            color: var(--gmc-white);
+        }
+
+        .btn-primary:active {
+            background-color: var(--gmc-red-dark);
+        }
+
+        .btn-dark {
+            background-color: var(--gmc-anthracite);
+            color: var(--gmc-white);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--gmc-anthracite);
+            color: var(--gmc-anthracite);
+            margin-top: 8px;
+        }
+
+        /* FOOTER ISTITUZIONALE */
+        .legal-footer {
+            font-size: 0.75rem;
+            color: var(--gmc-text-muted);
+            text-align: center;
+            padding: 16px 10px 8px;
+            border-top: 1px solid var(--gmc-border);
+            margin-top: 18px;
+            line-height: 1.6;
+        }
+
+        /* BOTTOM NAVIGATION BAR (5 TAB) */
+        nav.bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            background-color: var(--gmc-anthracite);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            border-top: 2px solid var(--gmc-red);
+            z-index: 100;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            color: #a0a0a0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-family: var(--font-header);
+            font-size: 0.62rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            padding: 6px 1px;
+        }
+
+        .nav-item svg {
+            width: 19px;
+            height: 19px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .nav-item.active {
+            color: var(--gmc-white);
+            background-color: rgba(238, 0, 31, 0.14);
+        }
+
+        .nav-item.active svg {
+            stroke: var(--gmc-red);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER UFFICIALE GMC DEFENCE -->
+    <header>
+        <div class="brand-top">
+            <a href="#benvenuto" class="brand-logo-link" aria-label="GMC Defence">
+                <img src="./assets/gmc_standard_dark.png" alt="GMC Defence" class="header-logo">
+            </a>
+            <div class="iso-badge">ISO 9001</div>
+        </div>
+        <div class="header-claim">Your Strategic Security Partner</div>
+    </header>
+
+    <main>
+
+        <!-- ==========================================
+             TAB 1: BENVENUTO & ORGANIZZAZIONE
+             ========================================== -->
+        <section id="tab-benvenuto" class="tab-section active">
+            <span class="site-tag">Reschio Estate • Umbria</span>
+            <h1 class="section-title">Castello di Reschio</h1>
+            <p class="section-subtitle">Vademecum operativo per il dispositivo di sicurezza</p>
+
+            <div class="card card-dark">
+                <p>Caro Collega, ti do il benvenuto nel dispositivo di sicurezza GMC Defence presso il <strong>Castello di Reschio e la Reschio Estate</strong>. Entrare a far parte della nostra squadra significa tutelare la proprietà, gli asset e gli <strong>Ospiti</strong> attraverso la <strong>Sicurezza Discreta</strong>: una presenza vigile, cordiale e mai invasiva.</p>
+                <p>La Tenuta si estende su <strong>1.500 ettari</strong> rigenerati dalla famiglia dei <strong>Conti Bolza</strong> dal 1984 ed è riconosciuta a livello internazionale come una delle destinazioni di ospitalità più esclusive al mondo, più volte premiata dalle principali guide e riviste di settore (tra cui <em>Condé Nast Traveler</em> e <em>The World’s 50 Best Hotels</em>) per l'eccellenza del restauro e dell'accoglienza. Proprio per il suo prestigio globale, Reschio accoglie quotidianamente una clientela d'élite e profili internazionali altamente esigenti — da imprenditori e figure pubbliche fino a famiglie in cerca di privacy assoluta — che ripongono nella nostra discrezione la propria totale tranquillità.</p>
+                <p>Contiamo sul tuo impegno, sulla tua lucidità e sullo spirito di squadra per mantenere sempre altissimi i nostri standard. Un sincero augurio di buon lavoro!</p>
+                <div class="quote-signature">
+                    <span>Direzione Generale</span>
+                    <strong>Giuseppe Mastronardi</strong>
+                </div>
+            </div>
+
+            <div class="card card-alert">
+                <h3>Obbligo Preliminare: Firma NDA</h3>
+                <p style="font-size: 0.88rem;">Prima di iniziare il primo turno di servizio è obbligatorio sottoscrivere l'accordo di riservatezza <strong>(NDA)</strong>. Troverai i moduli predisposti direttamente in <strong>Gate House</strong>.</p>
+            </div>
+
+            <div class="card card-highlight">
+                <h3>Catena di Comando</h3>
+                <div class="spec-row">
+                    <span class="spec-label">Direzione GMC Defence</span>
+                    <span class="spec-value"><strong>Giuseppe Mastronardi</strong> (CEO) • <strong>Alessandro D'Orsi</strong> (Supervisore) • <strong>Emanuele Lollobrigida</strong> (Referente del Servizio)</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-label">Direzione Tenuta Reschio</span>
+                    <span class="spec-value"><strong>Pietro Cristofani</strong> (General Manager) • <strong>Maria Ghebresellasie</strong> (General Manager Hotel)</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-label">Escalation</span>
+                    <span class="spec-value">Ogni disposizione della Direzione ha priorità sulle procedure scritte ma va comunicata subito a D'Orsi o Lollobrigida. Per dubbi procedurali contattare Lollobrigida o D'Orsi.</span>
+                </div>
+            </div>
+
+            <div class="pillars-grid">
+                <div class="pillar-box accent">
+                    <h4>Gate House</h4>
+                    <p>Control Room centrale: gestione varchi ZTL, videosorveglianza, centralino, reportistica e custodia chiavi.</p>
+                </div>
+                <div class="pillar-box">
+                    <h4>Security Patrol</h4>
+                    <p>Controllo dinamico e capillare del territorio con itinerari imprevedibili. Punto di partenza per i nuovi operatori (turno diurno).</p>
+                </div>
+                <div class="pillar-box">
+                    <h4>Security Hotel</h4>
+                    <p>Sicurezza attiva degli spazi interni ed esterni del castello a stretto contatto con l'accoglienza.</p>
+                </div>
+                <div class="pillar-box accent">
+                    <h4>Supporto Digitale</h4>
+                    <p>Affiancamento iniziale sul campo + consultazione continuativa del manuale digitale <strong>NotebookLM</strong>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 2: REGOLAMENTO DI SERVIZIO
+             ========================================== -->
+        <section id="tab-regolamento" class="tab-section">
+            <h1 class="section-title">Regolamento Operativo</h1>
+            <p class="section-subtitle">Sintesi disposizioni vincolanti — GMC & Castello di Reschio</p>
+
+            <!-- KPI Temporali Obbligatori -->
+            <div class="kpi-row">
+                <div class="kpi-box">
+                    <div class="kpi-value">-15 MIN</div>
+                    <div class="kpi-label">Anticipo obbligatorio sul posto in perfetta divisa per handover</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-value">≤ 30 MIN</div>
+                    <div class="kpi-label">Tempo massimo di risposta a direttive e comunicazioni di servizio</div>
+                </div>
+            </div>
+
+            <!-- Accordion Specifico Reschio: Dotazioni & Chiavi -->
+            <div class="accordion-item open">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span><span class="art-tag">RESCHIO</span> Chiavi, SimonsVoss & Discrezione</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body">
+                    <ul class="op-list">
+                        <li><strong>Registri in Gate House:</strong> Obbligo di firmare ritiro e riconsegna per ogni chiave, dispositivo <strong>SimonsVoss</strong>, telecomando o badge preso in carico.</li>
+                        <li><strong>Occultamento a Bordo:</strong> Chiavi e apparecchiature non devono mai essere lasciate incustodite né in vista all'interno dei veicoli di servizio.</li>
+                        <li><strong>Terminologia & Sicurezza Discreta:</strong> Usare sempre il termine <em>“Ospiti”</em> (mai <em>“clienti”</em>) e garantire una presenza riservata, cordiale e non invasiva.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Accordion 1: Condotta e Deontologia -->
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span><span class="art-tag">ART. 1</span> Condotta, Etica & Linguaggio</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body">
+                    <ul class="op-list">
+                        <li><strong>Catena di Comando:</strong> Divieto assoluto di bypassare i responsabili o intraprendere contatti diretti con il cliente per fini personali o invio CV.</li>
+                        <li><strong>Registro Formale:</strong> Uso obbligatorio di una corretta lingua italiana e dei titoli formali (<em>Signore/Signora, Dottore/Dottoressa</em>). Vietato qualsiasi linguaggio colloquiale o volgare.</li>
+                        <li><strong>Incorruttibilità:</strong> Divieto assoluto di accettare mance, regali, favori o benefici di qualsiasi natura.</li>
+                        <li><strong>Presidio Attivo:</strong> Vietato consumare cibi o bevande (fuori dalle pause autorizzate) o masticare chewing gum nelle aree di presidio o davanti agli Ospiti.</li>
+                        <li><strong>Contro-Ingerenza:</strong> Segnalare immediatamente al responsabile qualsiasi tentativo di estranei o media di ottenere informazioni sul servizio.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Accordion 2: Smartphone e Dispositivi -->
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span><span class="art-tag">ART. 1.2</span> Smartphone & Comunicazioni</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body">
+                    <ul class="op-list">
+                        <li><strong>Divieto di Distrazione:</strong> Durante il turno è severamente vietato usare lo smartphone per fini personali (social network, chat private, web, chiamate personali).</li>
+                        <li><strong>Postura & Vigilanza:</strong> Mantenere sempre un atteggiamento vigile e composto; vietato gesticolare o assumere posture deconcentrate.</li>
+                        <li><strong>Canali Liberi:</strong> Telefoni e radio di servizio devono restare sempre liberi, carichi e dedicati esclusivamente alle comunicazioni operative e d'emergenza.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Accordion 3: Sostanze e Handover -->
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span><span class="art-tag">ART. 2-3</span> Divieto Fumo/Alcol & Consegne</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body">
+                    <ul class="op-list">
+                        <li><strong>Tolleranza Zero Fumo & Alcol:</strong> Divieto assoluto di fumare (inclusi svapo e tabacco riscaldato) e di assumere alcolici o sostanze psicotrope durante il turno, nelle adiacenze del sito e nelle ore immediatamente precedenti il servizio.</li>
+                        <li><strong>Passaggio di Consegne (Handover):</strong> Ogni anomalia va segnalata subito al responsabile e trascritta con precisione nel registro/brogliaccio per il collega del turno successivo.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Accordion 4: Cura Equipaggiamenti e Veicoli -->
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span><span class="art-tag">ART. 5</span> Cura Equipaggiamenti & Veicoli</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body">
+                    <ul class="op-list">
+                        <li><strong>Custodia & Diligenza:</strong> Ogni operatore è direttamente responsabile della corretta custodia, integrità ed efficienza degli equipaggiamenti affidati in dotazione.</li>
+                        <li><strong>Veicoli di Servizio:</strong> I mezzi aziendali devono essere condotti nel pieno rispetto del Codice della Strada e riconsegnati sempre puliti, lavati, riforniti di carburante e pronti all'impiego.</li>
+                        <li><strong>Responsabilità Economica:</strong> In caso di danneggiamento, smarrimento o incuria dovuti a negligenza o uso improprio, l'azienda — previa verifica del Supervisore e della Direzione — si riserva la facoltà di procedere al relativo <strong>addebito economico</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Accordion 5: NDA e Divieto Social -->
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span><span class="art-tag">ART. 7</span> NDA & Divieto Pubblicazione Social</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body">
+                    <ul class="op-list">
+                        <li><strong>Divieto Assoluto Social & Chat:</strong> Vietato pubblicare o condividere su social network, app di messaggistica o stampa qualsiasi foto, video, tag di geolocalizzazione o commento relativo alla tenuta, divise, dotazioni, colleghi o Ospiti.</li>
+                        <li><strong>Divieto Smart Glasses & Registrazioni:</strong> Tassativamente vietato indossare occhiali dotati di telecamere o microfoni (tipo <em>Ray-Ban Meta</em>) o effettuare registrazioni audio/video non autorizzate.</li>
+                        <li><strong>Divieto di Duplicazione:</strong> Vietato fotografare, copiare o riprodurre documenti, planimetrie o registri di servizio.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card card-alert" style="margin-top: 14px;">
+                <h3>Regime Disciplinare</h3>
+                <p style="font-size: 0.85rem;">L'inosservanza delle disposizioni costituisce grave violazione dei doveri d'ufficio e comporta l'avvio immediato di procedimenti disciplinari, fino alla sospensione cautelare dal servizio.</p>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 3: DIVISA & REPARTI
+             ========================================== -->
+        <section id="tab-dresscode" class="tab-section">
+            <h1 class="section-title">Dress Code & Reparti</h1>
+            <p class="section-subtitle">Standard di vestiario ufficiale — Castello di Reschio</p>
+
+            <!-- Selettore Rapido Reparto -->
+            <div class="segment-control" id="dress-segments">
+                <button class="segment-btn active" onclick="switchSubPanel('dress', 'gatehouse', this)">Gate House</button>
+                <button class="segment-btn" onclick="switchSubPanel('dress', 'patrol', this)">Patrol</button>
+                <button class="segment-btn" onclick="switchSubPanel('dress', 'hotel', this)">Sec. Hotel</button>
+            </div>
+
+            <!-- Pannello 1: Gate House -->
+            <div id="dress-gatehouse" class="sub-panel active">
+                <div class="card card-highlight">
+                    <h3>Reparto Gate House</h3>
+                    <div class="spec-row">
+                        <span class="spec-label">Divisa Principale</span>
+                        <span class="spec-value">Divisa ufficiale appositamente fornita dal cliente (comunicare tempestivamente le proprie taglie).</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Gestione Lavanderia</span>
+                        <span class="spec-value">Ritiro e riconsegna diretta presso la <strong>lavanderia interna al piano zero del castello</strong> (corridoio di servizio).</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Tenuta d'Emergenza</span>
+                        <span class="spec-value">Se la divisa Reschio non è pronta: pantaloni eleganti neri, camicia bianca, gilet nero (estate) o maglioncino nero (inverno), scarpe eleganti nere senza loghi.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pannello 2: Security Patrol -->
+            <div id="dress-patrol" class="sub-panel">
+                <div class="card card-highlight">
+                    <h3>Reparto Security Patrol</h3>
+                    <div class="spec-row">
+                        <span class="spec-label">Pantaloni</span>
+                        <span class="spec-value">Pantalone modello <strong>cargo</strong> di colore <strong>sabbia, tan o coyote</strong>.</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Capi Superiori</span>
+                        <span class="spec-value">Polo, felpa o giubbotto con loghi <strong>GMC Defence</strong> (in alternativa capi <strong>neri privi di loghi</strong> o patch esterne).</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Calzature</span>
+                        <span class="spec-value">Anfibi, scarponi o scarpe sportive <strong>rigorosamente nere</strong>, sempre pulite e sobrie.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pannello 3: Security Hotel -->
+            <div id="dress-hotel" class="sub-panel">
+                <div class="card card-highlight">
+                    <h3>Reparto Security Hotel</h3>
+                    <div class="spec-row">
+                        <span class="spec-label">Completo & Camicia</span>
+                        <span class="spec-value">Pantaloni eleganti <strong>rigorosamente neri</strong> e <strong>camicia bianca</strong> stirata con cura.</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Stagionale & Capospalla</span>
+                        <span class="spec-value"><strong>Gilet nero</strong> (estate) o <strong>maglioncino nero</strong> (inverno). Soprabito/cappotto nero di foggia classica per il freddo.</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Calzature</span>
+                        <span class="spec-value">Scarpe comode ed eleganti <strong>nere</strong>, pulite e rigorosamente prive di loghi o scritte a vista.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card sempre visibile: Tesserino & Prescrizioni Estetiche -->
+            <div class="card card-dark">
+                <h3>Tesserino “Security Reschio”</h3>
+                <p style="font-size: 0.88rem;">È obbligatorio indossare durante tutto il turno il tesserino numerato <strong>“Security Reschio”</strong> associato al tuo nominativo: va <strong>ritirato in Gate House a inizio servizio</strong> e <strong>riconsegnato a fine turno</strong>.</p>
+            </div>
+
+            <div class="card">
+                <h3>Prescrizioni Estetiche GMC</h3>
+                <ul class="op-list">
+                    <li><strong>Neutralità Estetica:</strong> Divieto di indossare <strong>piercing o orecchini</strong> durante il servizio.</li>
+                    <li><strong>Tatuaggi:</strong> Divieto di mostrare <strong>tatuaggi visibili</strong> (devono restare coperti dalla divisa).</li>
+                    <li><strong>Cura Personale:</strong> Barba, capelli e igiene personale sempre in perfetto ordine.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 4: MEZZI, LIMITI & RESPONSABILITA'
+             ========================================== -->
+        <section id="tab-mezzi" class="tab-section">
+            <h1 class="section-title">Mezzi & Guida Rurale</h1>
+            <p class="section-subtitle">Limiti, responsabilità e procedure di sicurezza a bordo</p>
+
+            <!-- Obbligo Studio Corso di Guida -->
+            <div class="card card-dark">
+                <h3>Obbligo di Studio del Corso di Guida</h3>
+                <p style="font-size: 0.88rem;">Ogni operatore ha l'obbligo tassativo di <strong>leggere e studiare integralmente</strong> il manuale <em>“Nozioni di guida autoveicoli in ambiente rurale”</em>, inviato via e-mail prima dell'ingresso in servizio e sempre consultabile sul posto.</p>
+            </div>
+
+            <!-- KPI Limiti di Velocità Enfatizzati -->
+            <div class="kpi-row">
+                <div class="kpi-box kpi-red">
+                    <div class="kpi-value">MAX 30 KM/H</div>
+                    <div class="kpi-label">Limite assoluto interno su tutta la viabilità della Tenuta</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-value">15 KM/H</div>
+                    <div class="kpi-label">Soglia preventiva a curve cieche, incroci e ingressi casali</div>
+                </div>
+            </div>
+
+            <!-- Responsabilità & Conseguenze (Enfatizzato) -->
+            <div class="card card-alert">
+                <h3>Responsabilità alla Guida & Conseguenze</h3>
+                <ul class="op-list">
+                    <li><strong>Cura del Mezzo:</strong> I veicoli aziendali devono essere condotti nel pieno rispetto del Codice della Strada e riconsegnati sempre puliti, lavati, riforniti e pronti all'uso.</li>
+                    <li><strong>Segnalazione Immediata:</strong> Ogni guasto, anomalia o danno va segnalato subito al Responsabile del Servizio.</li>
+                    <li><strong>Polvere & Precedenze:</strong> Mantenere la scia di polvere <strong>non oltre l'altezza delle ruote</strong>. Dare sempre precedenza ad altri veicoli; in presenza di <strong>cavalli</strong> fermare immediatamente la marcia; con pedoni o ciclisti fermarsi o procedere a passo d'uomo.</li>
+                    <li><strong>Sanzioni & Addebito Economico:</strong> Qualsiasi danneggiamento, incidente o incuria derivante da <strong>velocità eccessiva, negligenza o mancato rispetto delle procedure</strong> comporta — previa verifica del Supervisore e della Direzione — <strong>provvedimenti disciplinari e l'eventuale addebito economico</strong> a carico dell'operatore responsabile.</li>
+                </ul>
+            </div>
+
+            <!-- Accordion 1: Tecniche di Guida -->
+            <div class="accordion-item open">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span><span class="art-tag">GUIDA</span> Tecniche su Sterrato & Postura</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body">
+                    <ul class="op-list">
+                        <li><strong>Cambio & Discese:</strong> Passare in manuale (M/Sequential). In salita mantenere una marcia bassa; in discesa usare obbligatoriamente il <strong>freno motore (1ª o 2ª marcia)</strong>. Su fango/erba bagnata partire in 2ª se possibile.</li>
+                        <li><strong>Frenata su Sterrato:</strong> Frenare sempre a ruote dritte e in anticipo (l'ABS può allungare gli spazi di arresto). Sotto pioggia ridurre la velocità del <strong>30%</strong>.</li>
+                        <li><strong>Sguardo Lungo & Via di Fuga:</strong> Non fissare il muso né l'ostacolo, ma puntare la traiettoria pulita (“la vettura va dove va lo sguardo”).</li>
+                        <li><strong>Postura 9:15 & Focus Rurale:</strong> Mani alle 9:15 con braccia leggermente flesse; specchietti inclinati leggermente verso il basso inquadrando il <strong>25–30% della fiancata</strong> per controllare muretti e bordi. Cinture sempre allacciate.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Accordion 2: Emergenze -->
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span><span class="art-tag">EMERGENZE</span> Foratura, Catene & Traino</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body">
+                    <ul class="op-list">
+                        <li><strong>Sostituzione Pneumatico:</strong> Su terreno piano con freno a mano inserito, allentare i bulloni di mezzo giro prima di sollevare; usare il cric solo sui punti rinforzati; serrare <strong>“a croce”</strong> e far riparare la gomma a fine turno.</li>
+                        <li><strong>Catene da Neve (< 5 min):</strong> Montarle preventivamente su neve (> 5–10 cm) o ghiaccio prima delle pendenze. Dopo 50–100 metri fermarsi e verificare il tensionamento.</li>
+                        <li><strong>Recupero / Traino:</strong> Usare sempre i <strong>guanti da lavoro</strong>. Avvitare fino in fondo gancio traino e perno del <em>grillo</em>; tendere la <em>strop</em> gradualmente <strong>senza strappi</strong> e tenere tutti fuori dal raggio di “colpo di frusta”.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 5: ALLOGGIO, BORSA & CONTATTI
+             ========================================== -->
+        <section id="tab-alloggio" class="tab-section">
+            <h1 class="section-title">Alloggio & Logistica</h1>
+            <p class="section-subtitle">Foresteria Reschio, dotazioni e contatti sede</p>
+
+            <div class="card card-highlight">
+                <h3>Indirizzo Alloggio</h3>
+                <p><strong>SS del Niccone, 265</strong><br>Umbertide (PG)</p>
+                <a href="https://maps.app.goo.gl/rFehPeaZVUFoud936" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top: 8px;">
+                    Apri su Google Maps
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Sistemazione & Servizi</h3>
+                <ul class="op-list">
+                    <li><strong>Camere:</strong> Doppie organizzate con colleghi a <strong>turni opposti</strong> per garantire riposo in tranquillità; ogni operatore dispone di letto, comodino e armadio riservati.</li>
+                    <li><strong>Cucina:</strong> Completamente funzionante con pentole e padelle in condivisione (supermercati facilmente raggiungibili a pochi km).</li>
+                    <li><strong>Palestra:</strong> Nel garage della struttura è presente attrezzatura per l'allenamento nel tempo libero.</li>
+                </ul>
+            </div>
+
+            <div class="card card-highlight">
+                <h3>Checklist Borsa (Cosa Portare)</h3>
+                <label class="checklist-item"><input type="checkbox"> <span>Lenzuola e coperte</span></label>
+                <label class="checklist-item"><input type="checkbox"> <span>Cuscino personale</span></label>
+                <label class="checklist-item"><input type="checkbox"> <span>Asciugamani</span></label>
+                <label class="checklist-item"><input type="checkbox"> <span>Prodotti per l'igiene personale</span></label>
+                <label class="checklist-item"><input type="checkbox"> <span>Utensili cucina personali (facoltativi)</span></label>
+            </div>
+
+            <div class="card">
+                <h3>Recapiti Diretti Ufficio GMC</h3>
+                <a href="tel:+39065506631" class="btn btn-primary" style="margin-bottom: 8px;">
+                    Chiama Ufficio: (+39) 06.5506631
+                </a>
+                <a href="tel:+393297184601" class="btn btn-dark" style="margin-bottom: 8px;">
+                    Mobile Operativo: (+39) 329.7184601
+                </a>
+                <a href="mailto:info@gmcdefence.net?subject=Castello%20di%20Reschio%20-%20Comunicazione%20Operatore" class="btn btn-outline">
+                    Invia Email: info@gmcdefence.net
+                </a>
+            </div>
+
+            <!-- Footer Legale Obbligatorio BrandBook -->
+            <footer class="legal-footer">
+                <strong>GMC DEFENCE SERVICES S.R.L.</strong><br>
+                Via delle Vigne Nuove, 32 – 00139 Roma (Italy)<br>
+                P.IVA 13267341009 | Codice SDI: KRRH6B9 | REA RM/1434219<br>
+                AUT. PREF. Prot. nr. 85472/Area I TER O.S.P.<br>
+                AUT. PREF. Prot. nr. 53101/Area I TER O.S.P.
+            </footer>
+        </section>
+
+    </main>
+
+    <!-- BARRA DI NAVIGAZIONE INFERIORE A 5 TAB -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchTab('benvenuto', this)">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Benvenuto</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('regolamento', this)">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Regole</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('dresscode', this)">
+            <svg viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+            <span>Divisa</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('mezzi', this)">
+            <svg viewBox="0 0 24 24"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+            <span>Mezzi</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('alloggio', this)">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Alloggio</span>
+        </button>
+    </nav>
+
+    <script>
+        // Navigazione Tab Principali
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById('tab-' + tabId).classList.add('active');
+            btnElement.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Accordion
+        function toggleAccordion(headerBtn) {
+            const item = headerBtn.closest('.accordion-item');
+            item.classList.toggle('open');
+        }
+
+        // Navigazione Sotto-Pannelli (Divisa)
+        function switchSubPanel(groupPrefix, panelId, btnElement) {
+            const container = btnElement.closest('.tab-section');
+            container.querySelectorAll('.sub-panel').forEach(panel => panel.classList.remove('active'));
+            container.querySelectorAll('.segment-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(groupPrefix + '-' + panelId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+    </script>
+</body>
+</html>
